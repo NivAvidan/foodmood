@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Mood</title>
+
+    <!-- Assistant Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+        <img class="logo" src="logo.png" alt="Food Mood Logo">
+        <p class="slogan">Let your mood guide your meal</p>
+    </header>
+
+    <!-- ===== Mood Section ===== -->
+    <main>
+        <section class="mood-section">
+            <h2 class="mood-title">How you doin? <span class="wave">👋</span></h2>
+            <p class="mood-subtitle">בוא תבחר את מצב הרוח שלך ותקבל המלצה מעולה לארוחה</p>
+
+            <!-- 6 Mood Squares -->
+            <div class="mood-grid">
+                <button class="mood-card" data-mood="שמח" data-emoji="😄">
+                    <span class="mood-emoji">😄</span>
+                    <span class="mood-label">שמח</span>
+                </button>
+                <button class="mood-card" data-mood="מבסוט" data-emoji="😎">
+                    <span class="mood-emoji">😎</span>
+                    <span class="mood-label">מבסוט</span>
+                </button>
+                <button class="mood-card" data-mood="כועס" data-emoji="😠">
+                    <span class="mood-emoji">😠</span>
+                    <span class="mood-label">כועס</span>
+                </button>
+                <button class="mood-card" data-mood="עייף" data-emoji="😴">
+                    <span class="mood-emoji">😴</span>
+                    <span class="mood-label">עייף</span>
+                </button>
+                <button class="mood-card" data-mood="מתרגש" data-emoji="🤩">
+                    <span class="mood-emoji">🤩</span>
+                    <span class="mood-label">מתרגש</span>
+                </button>
+                <button class="mood-card" data-mood="משועמם" data-emoji="😐">
+                    <span class="mood-emoji">😐</span>
+                    <span class="mood-label">משועמם</span>
+                </button>
+            </div>
+
+            <!-- Surprise Button -->
+            <button class="surprise-btn">
+                <span class="surprise-icon">🎲</span>
+                Surprise Me
+            </button>
+        </section>
+
+        <!-- ===== Results Section (filled by JS) ===== -->
+        <section class="results-section" id="results" hidden>
+            <h2 class="results-title" id="resultsTitle"></h2>
+
+            <!-- Loading state -->
+            <div class="loader" id="loader" hidden>
+                <div class="spinner"></div>
+                <p>מחפשים לך את המנות המושלמות...</p>
+            </div>
+
+            <!-- Error state -->
+            <div class="error-box" id="errorBox" hidden></div>
+
+            <!-- 3 Dish Cards get injected here -->
+            <div class="dishes-grid" id="dishesGrid"></div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <p>Made with <span class="heart">❤️</span> by <strong>DevGeekWeek</strong></p>
+    </footer>
+
+    <!-- ===== Chat Bot ===== -->
+    <div class="chat-widget">
+        <!-- Floating toggle button -->
+        <button class="chat-toggle" id="chatToggle" aria-label="פתח צ'אט">
+            <span class="chat-toggle-icon chat-icon-open">💬</span>
+            <span class="chat-toggle-icon chat-icon-close">✕</span>
+        </button>
+
+        <!-- Chat window -->
+        <div class="chat-window" id="chatWindow" hidden>
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-avatar">🍔</span>
+                    <div>
+                        <p class="chat-title">Food Mood</p>
+                        <p class="chat-status"><span class="chat-dot"></span> אונליין</p>
+                    </div>
+                </div>
+                <button class="chat-close" id="chatClose" aria-label="סגור צ'אט">✕</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg bot">
+                    <div class="chat-bubble">היי! 👋 אני העוזר של Food Mood. איך אפשר לעזור לך היום?</div>
+                </div>
+            </div>
+
+            <form class="chat-input-bar" id="chatForm">
+                <input type="text" class="chat-input" id="chatInput"
+                       placeholder="כתוב הודעה..." autocomplete="off" required>
+                <button type="submit" class="chat-send" id="chatSend" aria-label="שלח">
+                    <span>➤</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
